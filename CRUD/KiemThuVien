@@ -1,0 +1,36 @@
+public class KiemThuVien extends  Nhanvien {
+    private int soLoiPhatHien;
+
+    public KiemThuVien() {
+        super();
+    }
+
+    public KiemThuVien(String maNV, String hoTen, double luongCoBan, int soLoiPhatHien) {
+        super(maNV, hoTen, luongCoBan);
+        this.soLoiPhatHien = soLoiPhatHien;
+    }
+
+    public int getSoLoiPhatHien() {
+        return soLoiPhatHien;
+    }
+
+    public void setSoLoiPhatHien(int soLoiPhatHien) {
+        if (soLoiPhatHien >= 0) {
+            this.soLoiPhatHien = soLoiPhatHien;
+        } else {
+            System.out.println("Số lỗi phát hiện không được âm");
+            this.soLoiPhatHien = 0;
+
+        }
+
+    }
+
+    @Override
+    public void lamViec() {
+        System.out.println("Kiểm tra phần mềm");
+    }
+    @Override
+    public double tinhLuong(){
+        return getLuongCoBan() + (soLoiPhatHien * 50.000);
+    }
+}
