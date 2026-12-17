@@ -1,0 +1,44 @@
+public abstract  class Nhanvien {
+    private String maNV;
+    private  String hoTen;
+    private  double luongCoBan;
+    public Nhanvien(){
+    }
+    public Nhanvien (String maNV, String hoTen,double luongCoBan){
+        this.maNV = maNV;
+        this.hoTen = hoTen;
+        this.luongCoBan = luongCoBan;
+    }
+    public String getMaNV(){
+        return maNV;
+    }
+    public void setMaNV(String maNV){
+        this.maNV = maNV;
+    }
+    public String getHoTen(){
+        return hoTen;
+    }
+    public void setHoTen(String hoTen){
+        this.hoTen = hoTen;
+    }
+
+    public double getLuongCoBan() {
+        return luongCoBan;
+    }
+    public void setLuongCoBan(double luongCoBan) {
+        if (luongCoBan >= 0) {
+            this.luongCoBan = luongCoBan;
+        } else {
+            System.out.println("Luong Co ban phai lon hon hoac bang 0");
+            this.luongCoBan = 0;
+
+        }
+    }
+        public void inThongTin(){
+            System.out.println("Ma NV: " + this.maNV);
+            System.out.println("Ho ten :" + this.hoTen);
+        }
+        public abstract double tinhLuong();
+    public abstract  void lamViec();
+    }
+
