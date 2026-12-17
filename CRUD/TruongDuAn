@@ -1,0 +1,31 @@
+public class TruongDuAn extends Nhanvien {
+    private int soNamKinhNghiem;
+    public TruongDuAn(){
+        super();
+    }
+    public TruongDuAn(String maNV, String hoTen,double luongCoBan,int soNamKinhNghiem){
+        super(maNV, hoTen , luongCoBan);
+        this.soNamKinhNghiem = soNamKinhNghiem;
+    }
+    public int getSoNamKinhNghiem(){
+        return soNamKinhNghiem;
+    }
+    public void setSoNamKinhNghiem(){
+        if (soNamKinhNghiem >= 0 ){
+
+        }else{
+            System.out.println("Số năm kinh nghiệm không được âm");
+            this.soNamKinhNghiem = soNamKinhNghiem;
+        }
+
+    }
+    @Override
+    public void lamViec(){
+        System.out.println("Quản lý tiến độ team");
+
+    }
+    @Override
+    public double tinhLuong(){
+        return getLuongCoBan() + (soNamKinhNghiem * 1000000);
+    }
+}
