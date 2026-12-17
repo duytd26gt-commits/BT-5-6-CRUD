@@ -1,0 +1,120 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class TechMaster {
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<Nhanvien> ds = new ArrayList<>();
+
+    public static void main(String[] args) {
+        int chon;
+        do {
+            System.out.println("1.Thêm  2.Hiển thị  3.Tìm  4.Cập nhật  5.Xóa  6.Bảng lương  7.Thoát");
+            System.out.print("Chọn: ");
+            chon = Integer.parseInt(sc.nextLine());
+
+            switch (chon) {
+                case 1: themNhanVien(); break;
+                case 2: hienThiDanhSach(); break;
+                case 3: timKiem(); break;
+                case 4: capNhat(); break;
+                case 5: xoa(); break;
+                case 6: bangLuong(); break;
+                case 7: System.out.println("Tạm biệt!"); break;
+                default: System.out.println("Chọn sai!");
+            }
+        } while (chon != 7);
+    }
+    static Nhanvien timTheoMa(String ma){
+    for (Nhanvien nv : ds){
+        if (nv.getMaNV().equalsIgnoreCase(ma))
+            return nv;
+    }
+    return null;
+    }
+    static String nhap(String thongbao) {
+        System.out.println(thongbao);
+        return sc.nextLine().trim();
+    }
+    static void themNhanVien(){
+        String loai = nhap("Chức vụ(LTV/KTV/TDA):").toUpperCase();
+        if(!loai.equals("LTV") && !loai.equals("KTV") && !loai.equals("TDA")){
+            System.out.println("Chức vụ không hợp lệ");
+            return;
+
+        }
+        String ma = nhap("MÃ NV:");
+        if (timTheoMa(ma) !=null){  
+            System.out.println("Mã đã tồn tại!");
+            return;
+    }
+        String ten  = nhap("Họ tên");
+        double luong = Double.parseDouble(nhap("Lương cơ bản "));
+        if (luong < 0){
+            System.out.println("Lương phải >= 0!");
+            return;
+        }
+        if (loai.equals("LTV")){
+            int gio = Integer.parseInt(nhap("số giờ OT: "));
+            ds.add(new LapTrinhVien(ma,ten,luong,gio));
+        }else if (loai.equals("KTV")){
+            int loi = Integer.parseInt(nhap("Số lỗi phát hiện:"));
+            ds.add(new KiemThuVien(ma,ten,luong,loi));
+        }else{
+            int nam = Integer.parseInt(nhap("Số năm kinh nghiệm:"));
+            ds.add(new TruongDuAn(ma,ten,luong,nam));
+        }
+        System.out.println("Thêm thành công!");
+}
+static  void hienThiDanhSach(){
+    for (Nhanvien nv : ds){
+        nv.inThongTin();
+        System.out.printf("  - Thực lĩnh: %,.0f VNĐ%n", nv.tinhLuong());
+    }
+}
+
+    static void timKiem() {
+        String tuKhoa = nhap("Nhập mã hoặc tên: ").toLowerCase();
+        boolean thay = false;
+        for (Nhanvien nv : ds) {
+            if (nv.getMaNV().equalsIgnoreCase(tuKhoa)
+                    || nv.getHoTen().toLowerCase().contains(tuKhoa)) {
+                nv.inThongTin();
+                thay = true;
+            }
+        }
+        if (!thay) System.out.println("Không tìm thấy!");
+    }
+
+    static void capNhat() {
+        Nhanvien nv = timTheoMa(nhap("Mã NV: "));
+        if (nv == null) {
+            System.out.println("Không tìm thấy!");
+            return;
+        }
+        double luong = Double.parseDouble(nhap("Lương mới: "));
+        if (luong < 0) {
+            System.out.println("Lương phải >= 0!");
+            return;
+        }
+        nv.setLuongCoBan(luong);
+        System.out.println("Đã cập nhật!");
+    }
+
+    static void xoa() {
+        Nhanvien nv = timTheoMa(nhap("Mã NV: "));
+        if (nv == null) {
+            System.out.println("Không tìm thấy!");
+            return;
+        }
+        ds.remove(nv);
+        System.out.println("Đã xóa!");
+    }
+
+    static void bangLuong() {
+        for (Nhanvien nv : ds) {
+            nv.inThongTin();
+            nv.lamViec();
+            System.out.printf("  - Thực lĩnh: %,.0f VNĐ%n", nv.tinhLuong());
+    }
+    }
+}
